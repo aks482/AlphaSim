@@ -1,0 +1,352 @@
+{
+ "ADANIENT": {
+  "status": "ok",
+  "rows": 6047,
+  "first": "2002-07-01",
+  "last": "2026-11-06",
+  "errors": {}
+ },
+ "ADANIPORTS": {
+  "status": "ok",
+  "rows": 4671,
+  "first": "2007-11-27",
+  "last": "2026-11-06",
+  "errors": {}
+ },
+ "APOLLOHOSP": {
+  "status": "ok",
+  "rows": 6045,
+  "first": "2002-07-01",
+  "last": "2026-11-06",
+  "errors": {}
+ },
+ "ASIANPAINT": {
+  "status": "ok",
+  "rows": 6045,
+  "first": "2002-07-01",
+  "last": "2026-11-06",
+  "errors": {}
+ },
+ "AXISBANK": {
+  "status": "ok",
+  "rows": 6981,
+  "first": "1998-11-27",
+  "last": "2026-11-06",
+  "errors": {}
+ },
+ "BAJAJ-AUTO": {
+  "status": "ok",
+  "rows": 6048,
+  "first": "2002-07-01",
+  "last": "2026-11-06",
+  "errors": {}
+ },
+ "BAJFINANCE": {
+  "status": "ok",
+  "rows": 6045,
+  "first": "2002-07-01",
+  "last": "2026-11-06",
+  "errors": {}
+ },
+ "BAJAJFINSV": {
+  "status": "ok",
+  "rows": 6014,
+  "first": "2002-08-12",
+  "last": "2026-11-06",
+  "errors": {}
+ },
+ "BEL": {
+  "status": "ok",
+  "rows": 6045,
+  "first": "2002-07-01",
+  "last": "2026-11-06",
+  "errors": {}
+ },
+ "BHARTIARTL": {
+  "status": "ok",
+  "rows": 6045,
+  "first": "2002-07-01",
+  "last": "2026-11-06",
+  "errors": {}
+ },
+ "CIPLA": {
+  "status": "ok",
+  "rows": 7742,
+  "first": "1996-01-01",
+  "last": "2026-11-06",
+  "errors": {}
+ },
+ "COALINDIA": {
+  "status": "ok",
+  "rows": 3948,
+  "first": "2010-11-04",
+  "last": "2026-11-06",
+  "errors": {}
+ },
+ "DRREDDY": {
+  "status": "ok",
+  "rows": 7740,
+  "first": "1996-01-01",
+  "last": "2026-11-06",
+  "errors": {}
+ },
+ "EICHERMOT": {
+  "status": "ok",
+  "rows": 7740,
+  "first": "1996-01-01",
+  "last": "2026-11-06",
+  "errors": {}
+ },
+ "ETERNAL": {
+  "status": "ok",
+  "rows": 1309,
+  "first": "2021-07-23",
+  "last": "2026-11-06",
+  "errors": {}
+ },
+ "GRASIM": {
+  "status": "ok",
+  "rows": 6045,
+  "first": "2002-07-01",
+  "last": "2026-11-06",
+  "errors": {}
+ },
+ "HCLTECH": {
+  "status": "ok",
+  "rows": 6019,
+  "first": "2002-08-12",
+  "last": "2026-11-06",
+  "errors": {}
+ },
+ "HDFCBANK": {
+  "status": "ok",
+  "rows": 7743,
+  "first": "1996-01-01",
+  "last": "2026-11-06",
+  "errors": {}
+ },
+ "HDFCLIFE": {
+  "status": "ok",
+  "rows": 2216,
+  "first": "2017-11-17",
+  "last": "2026-11-06",
+  "errors": {}
+ },
+ "HINDALCO": {
+  "status": "ok",
+  "rows": 7743,
+  "first": "1996-01-01",
+  "last": "2026-11-06",
+  "errors": {}
+ },
+ "HINDUNILVR": {
+  "status": "ok",
+  "rows": 7743,
+  "first": "1996-01-01",
+  "last": "2026-11-06",
+  "errors": {}
+ },
+ "ICICIBANK": {
+  "status": "ok",
+  "rows": 6045,
+  "first": "2002-07-01",
+  "last": "2026-11-06",
+  "errors": {}
+ },
+ "INDIGO": {
+  "status": "ok",
+  "rows": 2714,
+  "first": "2015-11-10",
+  "last": "2026-11-06",
+  "errors": {}
+ },
+ "INFY": {
+  "status": "ok",
+  "rows": 7743,
+  "first": "1996-01-01",
+  "last": "2026-11-06",
+  "errors": {}
+ },
+ "ITC": {
+  "status": "ok",
+  "rows": 7740,
+  "first": "1996-01-01",
+  "last": "2026-11-06",
+  "errors": {}
+ },
+ "JIOFIN": {
+  "status": "ok",
+  "rows": 794,
+  "first": "2023-08-21",
+  "last": "2026-11-06",
+  "errors": {}
+ },
+ "JSWSTEEL": {
+  "status": "ok",
+  "rows": 5825,
+  "first": "2003-05-08",
+  "last": "2026-11-06",
+  "errors": {}
+ },
+ "KOTAKBANK": {
+  "status": "ok",
+  "rows": 6307,
+  "first": "2001-07-02",
+  "last": "2026-11-06",
+  "errors": {}
+ },
+ "LT": {
+  "status": "ok",
+  "rows": 6048,
+  "first": "2002-07-01",
+  "last": "2026-11-06",
+  "errors": {}
+ },
+ "M&M": {
+  "status": "ok",
+  "rows": 7741,
+  "first": "1996-01-01",
+  "last": "2026-11-06",
+  "errors": {}
+ },
+ "MARUTI": {
+  "status": "ok",
+  "rows": 5781,
+  "first": "2003-07-09",
+  "last": "2026-11-06",
+  "errors": {}
+ },
+ "MAXHEALTH": {
+  "status": "ok",
+  "rows": 1538,
+  "first": "2020-08-21",
+  "last": "2026-11-06",
+  "errors": {}
+ },
+ "NESTLEIND": {
+  "status": "ok",
+  "rows": 6018,
+  "first": "2002-08-12",
+  "last": "2026-11-06",
+  "errors": {}
+ },
+ "NTPC": {
+  "status": "ok",
+  "rows": 5434,
+  "first": "2004-11-05",
+  "last": "2026-11-06",
+  "errors": {}
+ },
+ "ONGC": {
+  "status": "ok",
+  "rows": 7740,
+  "first": "1996-01-01",
+  "last": "2026-11-06",
+  "errors": {}
+ },
+ "POWERGRID": {
+  "status": "ok",
+  "rows": 4707,
+  "first": "2007-10-05",
+  "last": "2026-11-06",
+  "errors": {}
+ },
+ "RELIANCE": {
+  "status": "ok",
+  "rows": 7740,
+  "first": "1996-01-01",
+  "last": "2026-11-06",
+  "errors": {}
+ },
+ "SBILIFE": {
+  "status": "ok",
+  "rows": 2248,
+  "first": "2017-10-03",
+  "last": "2026-11-06",
+  "errors": {}
+ },
+ "SBIN": {
+  "status": "ok",
+  "rows": 7741,
+  "first": "1996-01-01",
+  "last": "2026-11-06",
+  "errors": {}
+ },
+ "SHRIRAMFIN": {
+  "status": "ok",
+  "rows": 6048,
+  "first": "2002-07-01",
+  "last": "2026-11-06",
+  "errors": {}
+ },
+ "SUNPHARMA": {
+  "status": "ok",
+  "rows": 7743,
+  "first": "1996-01-01",
+  "last": "2026-11-06",
+  "errors": {}
+ },
+ "TATACONSUM": {
+  "status": "ok",
+  "rows": 7740,
+  "first": "1996-01-01",
+  "last": "2026-11-06",
+  "errors": {}
+ },
+ "TMPV": {
+  "status": "ok",
+  "rows": 9046,
+  "first": "1991-01-02",
+  "last": "2026-11-06",
+  "errors": {}
+ },
+ "TATASTEEL": {
+  "status": "ok",
+  "rows": 7743,
+  "first": "1996-01-01",
+  "last": "2026-11-06",
+  "errors": {}
+ },
+ "TCS": {
+  "status": "ok",
+  "rows": 6016,
+  "first": "2002-08-12",
+  "last": "2026-11-06",
+  "errors": {}
+ },
+ "TECHM": {
+  "status": "ok",
+  "rows": 4982,
+  "first": "2006-08-28",
+  "last": "2026-11-06",
+  "errors": {}
+ },
+ "TITAN": {
+  "status": "ok",
+  "rows": 7743,
+  "first": "1996-01-01",
+  "last": "2026-11-06",
+  "errors": {}
+ },
+ "TRENT": {
+  "status": "ok",
+  "rows": 6045,
+  "first": "2002-07-01",
+  "last": "2026-11-06",
+  "errors": {}
+ },
+ "ULTRACEMCO": {
+  "status": "ok",
+  "rows": 6015,
+  "first": "2002-08-12",
+  "last": "2026-11-06",
+  "errors": {}
+ },
+ "WIPRO": {
+  "status": "ok",
+  "rows": 7743,
+  "first": "1996-01-01",
+  "last": "2026-11-06",
+  "errors": {}
+ }
+}

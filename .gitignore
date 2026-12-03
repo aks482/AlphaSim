@@ -1,5 +1,8 @@
-# Data is rebuilt from raw fetches and can be large
-/data/
+# Data is rebuilt from raw fetches and can be large. Only the raw inputs and the column guide are
+# committed; NSE_master_v1_complete.zip is too big for git and is attached to a GitHub release.
+/data/*
+!/data/raw/
+!/data/NSE_Master_v1_Column_Guide.pdf
 
 # Python
 .venv/

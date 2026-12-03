@@ -37,16 +37,27 @@ files following [docs/FEATURE_GUIDELINES.md](docs/FEATURE_GUIDELINES.md) (writte
 
 ## Run it
 
-Requires Python 3.11+ and Node 18+.
+Requires Python 3.11+ and Node 18+, and about 12 GB of free disk for the built data.
+
+The repo includes the raw inputs in `data/raw/` (sector labels and Yahoo prices) and the column guide. The NSE
+master dataset is too big for git, so download it from the
+[data-v1 release](https://github.com/aks482/AlphaSim/releases/tag/data-v1) into `data/` first (832 MB):
+
+```powershell
+Invoke-WebRequest https://github.com/aks482/AlphaSim/releases/download/data-v1/NSE_master_v1_complete.zip -OutFile data\NSE_master_v1_complete.zip
+(Get-FileHash data\NSE_master_v1_complete.zip).Hash   # should be D8EEA1277F873A5F502BAC943CDBBA612E2CEF43400961D9DCD17E3E1FF71378
+```
+
+Then build the panels. This takes a while the first time.
 
 ```powershell
 cd backend
 python -m venv .venv
 .venv\Scripts\pip install -e ".[dev]"
-.venv\Scripts\alphasim data fetch                          # nse_master: sector labels from Yahoo (once)
 .venv\Scripts\alphasim data build                          # curate, build panels and the data-quality report
-.venv\Scripts\alphasim data fetch --dataset yfinance_nse   # optional second dataset
-.venv\Scripts\alphasim data build --dataset yfinance_nse
+.venv\Scripts\alphasim data build --dataset yfinance_nse   # optional second dataset
+# To refresh the raw inputs from Yahoo instead of using the committed ones:
+#   .venv\Scripts\alphasim data fetch  /  .venv\Scripts\alphasim data fetch --dataset yfinance_nse
 
 cd ..\frontend
 npm install
