@@ -1,0 +1,8 @@
+id: fund_debt_to_equity_a
+version: 1
+category: fundamental
+description: Borrowings over book value (share capital plus reserves), from the latest annual results
+unit: ratio
+expr: borrowings_a / (share_capital_a + reserves_a)
+author: llm
+notes: About 200 companies have fundamentals. Negative book value gives a negative ratio.

@@ -1,0 +1,144 @@
+{
+ "id": "b6cb48f98884",
+ "favourite": false,
+ "name": "net_income_a / cap",
+ "tags": [],
+ "notes": "",
+ "created": "2026-11-14T08:18:30+00:00",
+ "expression": "net_income_a / cap",
+ "settings": {
+  "dataset": "yfinance_nse",
+  "region": "IND",
+  "instrument_type": "EQUITY",
+  "universe": "TOP30",
+  "delay": 1,
+  "neutralization": "market",
+  "decay": 0,
+  "truncation": 0.08,
+  "pasteurize": true,
+  "nan_handling": false,
+  "unit_handling": "verify",
+  "max_trade": 0.0,
+  "test_period_months": 24,
+  "start": "2010-01-01",
+  "end": null,
+  "booksize": 200000000.0,
+  "short_mode": "theoretical",
+  "hedge": "none",
+  "costs": {
+   "brokerage_bps": 0.0,
+   "stt_bps": 10.0,
+   "exchange_bps": 0.322,
+   "sebi_bps": 0.01,
+   "stamp_buy_bps": 1.5,
+   "gst_fraction": 0.18,
+   "slippage_bps": 5.0,
+   "hedge_bps": 4.0
+  }
+ },
+ "panel_version": "377900d8adf4",
+ "simulated": "2026-11-14T08:18:30+00:00",
+ "metrics": {
+  "all": {
+   "gross": {
+    "days": 846,
+    "sharpe": 0.6738687961442921,
+    "returns": 0.080697432109057,
+    "turnover": 0.039708249940616495,
+    "fitness": 0.5414398262731889,
+    "drawdown": 0.18237880519431113,
+    "margin_bps": 40.32259110809089,
+    "pnl": 27091280.77946914,
+    "long_count": 11.423167848699764,
+    "short_count": 17.24468085106383,
+    "win_rate": 0.5106382978723404,
+    "t_stat": 1.2346966156451147
+   },
+   "net": {
+    "days": 846,
+    "sharpe": 0.4039304618773362,
+    "returns": 0.048399047972168346,
+    "turnover": 0.039708249940616495,
+    "fitness": 0.2513448604619913,
+    "drawdown": 0.19274520364677108,
+    "margin_bps": 24.183855302424014,
+    "pnl": 16248251.819227947,
+    "long_count": 11.423167848699764,
+    "short_count": 17.24468085106383,
+    "win_rate": 0.5011820330969267,
+    "t_stat": 0.7401018968225445
+   }
+  },
+  "in_sample": {
+   "gross": {
+    "days": 352,
+    "sharpe": 1.2153340391426073,
+    "returns": 0.14565168587965438,
+    "turnover": 0.038423321798719975,
+    "fitness": 1.3118929953772855,
+    "drawdown": 0.07883223716744348,
+    "margin_bps": 75.21250810934231,
+    "pnl": 20344997.39271363,
+    "long_count": 10.255681818181818,
+    "short_count": 17.667613636363637,
+    "win_rate": 0.5085227272727273,
+    "t_stat": 1.4363713139641554
+   },
+   "net": {
+    "days": 352,
+    "sharpe": 0.9546279743326304,
+    "returns": 0.114403519796659,
+    "turnover": 0.038423321798719975,
+    "fitness": 0.913269267538848,
+    "drawdown": 0.08155271959378418,
+    "margin_bps": 59.07638904745053,
+    "pnl": 15980174.193819037,
+    "long_count": 10.255681818181818,
+    "short_count": 17.667613636363637,
+    "win_rate": 0.5,
+    "t_stat": 1.1282496776001216
+   }
+  },
+  "test": {
+   "gross": {
+    "days": 494,
+    "sharpe": 0.28745005317126837,
+    "returns": 0.03441423913891473,
+    "turnover": 0.040623826268445594,
+    "fitness": 0.15082609011617099,
+    "drawdown": 0.18237880519431118,
+    "margin_bps": 16.808416829696245,
+    "pnl": 6746283.386755508,
+    "long_count": 12.255060728744938,
+    "short_count": 16.94331983805668,
+    "win_rate": 0.5121457489878543,
+    "t_stat": 0.4024626638291833
+   },
+   "net": {
+    "days": 494,
+    "sharpe": 0.011411339915812216,
+    "returns": 0.00136752148994018,
+    "turnover": 0.040623826268445594,
+    "fitness": 0.001193572256643379,
+    "drawdown": 0.19274520364677106,
+    "margin_bps": 0.6679174609584779,
+    "pnl": 268077.62540890835,
+    "long_count": 12.255060728744938,
+    "short_count": 16.94331983805668,
+    "win_rate": 0.5020242914979757,
+    "t_stat": 0.015977169632463727
+   }
+  }
+ },
+ "first_active": "2023-06-01",
+ "market_beta": -0.0471,
+ "capital": 100000000.00000001,
+ "checks": {
+  "passed": 5,
+  "failed": [
+   "Sharpe",
+   "Sub-universe Sharpe",
+   "History length"
+  ]
+ }
+}

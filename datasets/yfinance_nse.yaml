@@ -1,0 +1,200 @@
+# Real daily data for ~50 NSE large caps from Yahoo Finance.
+# Format reference: docs/DATA_FORMAT.md
+id: yfinance_nse
+description: NSE large caps (approximately the current NIFTY 50) from Yahoo Finance
+region: IND
+currency: INR
+defaults:            # Settings the UI starts with for this dataset.
+  universe: TOP30
+  start: "2010-01-01"
+  test_period_months: 24
+start: "2005-01-01"   # Before 2005 Yahoo mostly pads every weekday with zero-volume rows.
+
+fetch:
+  adapter: yfinance
+  suffix: .NS
+  fx:
+    USDINR: USDINR=X
+
+instruments: [
+  ADANIENT, ADANIPORTS, APOLLOHOSP, ASIANPAINT, AXISBANK, BAJAJ-AUTO, BAJFINANCE, BAJAJFINSV, BEL, BHARTIARTL,
+  CIPLA, COALINDIA, DRREDDY, EICHERMOT, ETERNAL, GRASIM, HCLTECH, HDFCBANK, HDFCLIFE, HINDALCO,
+  HINDUNILVR, ICICIBANK, INDIGO, INFY, ITC, JIOFIN, JSWSTEEL, KOTAKBANK, LT, M&M,
+  MARUTI, MAXHEALTH, NESTLEIND, NTPC, ONGC, POWERGRID, RELIANCE, SBILIFE, SBIN, SHRIRAMFIN,
+  SUNPHARMA, TATACONSUM, TMPV, TATASTEEL, TCS, TECHM, TITAN, TRENT, ULTRACEMCO, WIPRO,
+]
+
+universes:
+  TOP10: {size: 10, rank_by: adv60, rebalance: monthly}
+  TOP20: {size: 20, rank_by: adv60, rebalance: monthly}
+  TOP30: {size: 30, rank_by: adv60, rebalance: monthly}
+
+# Yahoo errors confirmed by inspecting the bars. Each has its evidence. Any new
+# |return| > 25% without an entry here is listed as unexplained in the quality report.
+corrections:
+  - {action: start_at, instrument: BAJAJFINSV, date: "2008-05-26",
+     reason: "Earlier rows are the pre-demerger company; Bajaj Finserv listed on this date"}
+  - {action: start_at, instrument: NESTLEIND, date: "2010-01-08",
+     reason: "Earlier rows are zero-volume filler at the wrong price scale (527 vs 125)"}
+  - {action: drop_bar, instrument: LT, date: "2006-09-27",
+     reason: "One bar at half scale (144 between 291 and 281); Yahoo mis-dated the 2:1 split"}
+  - {action: rescale_before, instrument: TRENT, date: "2026-01-01", factor: 0.6666666667,
+     reason: "1:2 bonus applied only back to this date: open 2852.67 = prior close 4279 / 1.5"}
+  - {action: demerger, instrument: BAJAJ-AUTO, date: "2008-05-26",
+     reason: "Bajaj Finserv and Bajaj Holdings demerged; price gap is not a loss"}
+  - {action: clear_fields, instrument: BAJAJ-AUTO, date: "2008-05-26", fields: [open, high],
+     reason: "Open and high of 449 are stale; the stock traded around 300 after the demerger"}
+  - {action: clear_fields, instrument: ADANIENT, date: "2015-06-03", fields: [open, high],
+     reason: "Open and high of 312 are bad ticks; the stock closed at 60 and prior close was 98"}
+  - {action: demerger, instrument: GRASIM, date: "2010-05-26",
+     reason: "Cement business demerged; gap from 358 to 305 on normal volume"}
+  - {action: demerger, instrument: ADANIENT, date: "2015-06-03",
+     reason: "Ports, power and transmission holdings demerged"}
+  - {action: demerger, instrument: TMPV, date: "2025-10-14",
+     reason: "Commercial vehicles business demerged from Tata Motors"}
+
+# Large moves checked by hand and confirmed real, so the report stops flagging them.
+reviewed_moves:
+  - {instrument: ADANIENT, date: "2023-02-01", reason: "Short-seller report sell-off, heavy volume, group-wide"}
+  - {instrument: ADANIENT, date: "2023-02-02", reason: "Short-seller report sell-off continued, heavy volume"}
+
+notes:
+  - id: survivorship
+    severity: high
+    text: "Only today's large caps are included, so every backtest is biased upward: these stocks are past winners, and delisted or demoted names are missing. Treat long-biased results especially sceptically."
+  - id: fundamentals_history
+    severity: high
+    text: "Yahoo serves only about 4-5 years of annual statements and 4-7 recent quarters, so statement fields are empty before about 2022. EPS events reach back much further."
+  - id: fundamentals_vintage
+    severity: medium
+    text: "Statements show Yahoo's current values, possibly restated. Availability dates are estimated with a conservative filing lag (45 days quarterly, 60 days annual). Fetching regularly builds true vintages from now on."
+  - id: sectors_not_pit
+    severity: medium
+    text: "Sector and industry labels are today's and are applied to all history. Yahoo has two levels, so subindustry equals industry."
+  - id: adjusted_price_levels
+    severity: medium
+    text: "open/high/low/close/volume are adjusted to today's basis, so comparing raw price levels across stocks leaks future splits. Use returns, ratios, or close_raw and cap for level comparisons."
+  - id: vwap_approximated
+    severity: medium
+    text: "Yahoo has no VWAP. The vwap field is the typical price (high + low + close) / 3."
+  - id: small_universe
+    severity: medium
+    text: "About 50 stocks makes rank and group operators coarse, and many industry groups contain only a few names."
+  - id: cap_approximate
+    severity: low
+    text: "Yahoo's share counts are noisy, so sharesout is smoothed with a trailing median and is empty before each stock's first record (often 2015-2017). cap is approximate, and universes rank on traded value instead."
+  - id: mm_no_eps_events
+    severity: low
+    text: "M&M has no eps_reported, eps_estimate or eps_surprise_pct, because yfinance returns another company's earnings for that symbol. Its filed statements are unaffected."
+  - id: fx_rate
+    severity: low
+    text: "INFY's USD statements are converted at the period-end rate, including income and cash-flow items earned across the period, so its INR figures are approximate."
+  - id: unadjusted_demergers
+    severity: low
+    text: "Only demergers with large price gaps are corrected. Smaller ones may remain as a one-day negative return."
+
+tables:
+  prices:
+    kind: prices
+    source: "{snapshot}/prices/*.parquet"
+    snapshot: latest
+    price_basis: split_adjusted   # Yahoo's Close is already split-adjusted.
+    columns:
+      instrument: symbol
+      date: date
+      open: Open
+      high: High
+      low: Low
+      close: Close
+      volume: Volume
+      dividend: Dividends
+      split: Stock Splits
+      adj_close: Adj Close        # Only used to cross-check returns in the report.
+
+  securities:
+    kind: securities
+    source: "{snapshot}/info/*.parquet"
+    snapshot: latest
+    columns:
+      instrument: symbol
+      name: longName
+      sector: sector
+      industry: industry
+      subindustry: industry
+      statement_currency: financialCurrency
+      shares_latest: shares_outstanding
+    isin_file: reference/nse_equity_list.csv
+    # Yahoo labels HCLTECH as USD, but its figures are INR: revenue 1.3 trillion and
+    # annual EPS 61 against INR quarterly EPS of about 18. The report re-checks this.
+    statement_currency_overrides: {HCLTECH: INR}
+
+  shares:
+    kind: shares
+    source: "{snapshot}/shares/*.parquet"
+    snapshot: latest
+    columns: {instrument: symbol, date: date, shares: shares}
+
+  fx:
+    kind: fx
+    source: "{snapshot}/fx/USDINR.parquet"
+    snapshot: latest
+    pair: USD
+    columns: {date: date, rate: Close}
+
+  statements:
+    kind: fundamentals
+    source: "{snapshot}/statements/*.parquet"
+    snapshot: union    # Accumulates history, and records restatements as vintages.
+    columns: {instrument: symbol, period_end: period_end, item: line_item, value: value, freq: freq}
+    lag_days: {annual: 60, quarterly: 45}             # SEBI filing deadlines.
+    max_age_days: {annual: 460, quarterly: 200}       # Older values become NaN.
+    suffix: {annual: _a, quarterly: _q}
+    fields:
+      sales: {items: [Total Revenue, Operating Revenue], unit: currency, description: Total revenue}
+      cogs: {items: [Cost Of Revenue, Reconciled Cost Of Revenue], unit: currency, description: Cost of revenue}
+      gross_profit: {items: [Gross Profit], unit: currency, description: Gross profit}
+      operating_income: {items: [Operating Income, Total Operating Income As Reported], unit: currency, description: Operating income}
+      ebit: {items: [EBIT], unit: currency, description: Earnings before interest and tax}
+      ebitda: {items: [EBITDA, Normalized EBITDA], unit: currency, description: EBITDA}
+      pretax_income: {items: [Pretax Income], unit: currency, description: Income before tax}
+      net_income: {items: [Net Income, Net Income Common Stockholders], unit: currency, description: Net income}
+      interest_expense: {items: [Interest Expense], unit: currency, description: Interest expense}
+      net_interest_income: {items: [Net Interest Income], unit: currency, description: Net interest income (banks and lenders)}
+      eps_basic: {items: [Basic EPS], unit: currency_per_share, description: "Basic EPS as filed, not split-adjusted"}
+      eps_diluted: {items: [Diluted EPS], unit: currency_per_share, description: "Diluted EPS as filed, not split-adjusted"}
+      assets: {items: [Total Assets], unit: currency, description: Total assets}
+      liabilities: {items: [Total Liabilities Net Minority Interest], unit: currency, description: Total liabilities}
+      equity: {items: [Stockholders Equity, Common Stock Equity], unit: currency, description: Shareholders equity}
+      debt: {items: [Total Debt], unit: currency, description: Total debt}
+      net_debt: {items: [Net Debt], unit: currency, description: Net debt}
+      cash: {items: [Cash And Cash Equivalents], unit: currency, description: Cash and equivalents}
+      working_capital: {items: [Working Capital], unit: currency, description: Working capital}
+      inventory: {items: [Inventory], unit: currency, description: Inventory}
+      receivables: {items: [Receivables, Accounts Receivable], unit: currency, description: Receivables}
+      payables: {items: [Payables, Accounts Payable], unit: currency, description: Payables}
+      goodwill_intangibles: {items: [Goodwill And Other Intangible Assets], unit: currency, description: Goodwill and intangibles}
+      retained_earnings: {items: [Retained Earnings], unit: currency, description: Retained earnings}
+      invested_capital: {items: [Invested Capital], unit: currency, description: Invested capital}
+      shares_issued: {items: [Ordinary Shares Number, Share Issued], unit: shares, description: Shares on the balance sheet}
+      operating_cashflow: {items: [Operating Cash Flow], unit: currency, description: Cash from operations}
+      investing_cashflow: {items: [Investing Cash Flow], unit: currency, description: Cash from investing}
+      financing_cashflow: {items: [Financing Cash Flow], unit: currency, description: Cash from financing}
+      capex: {items: [Capital Expenditure], unit: currency, description: Capital expenditure}
+      free_cashflow: {items: [Free Cash Flow], unit: currency, description: Free cash flow}
+      dividends_paid: {items: [Cash Dividends Paid], unit: currency, description: Dividends paid}
+      depreciation: {items: [Reconciled Depreciation, Depreciation And Amortization], unit: currency, description: Depreciation and amortization}
+
+  earnings:
+    kind: events
+    source: "{snapshot}/earnings/*.parquet"
+    snapshot: latest
+    columns: {instrument: symbol, event_time: announced_ist}
+    # yfinance sends "M&M.NS" as ticker "M", so this data is Macy's (values verified identical).
+    exclude_instruments: ["M&M"]
+    available: next_session_after_event    # Results often arrive after the close.
+    require: eps_reported                  # Rows without a result are scheduled dates.
+    max_age_days: 130
+    fields:
+      eps_reported: {column: eps_reported, unit: currency_per_share, description: "Latest reported quarterly EPS, INR, split-adjusted by Yahoo"}
+      eps_estimate: {column: eps_estimate, unit: currency_per_share, description: Analyst consensus EPS for the latest reported quarter}
+      eps_surprise_pct: {column: surprise_pct, unit: percent, description: Percent surprise of reported EPS against consensus}

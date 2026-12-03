@@ -1,0 +1,8 @@
+id: macro_vix_zscore_250
+version: 1
+category: macro
+description: India VIX as a z-score against its last 250 sessions; the same value
+  for every stock on a date
+unit: number
+expr: ts_zscore(india_vix, 250)
+author: llm

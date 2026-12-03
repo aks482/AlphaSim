@@ -1,0 +1,7 @@
+id: evt_results_fresh_q
+version: 1
+category: event
+description: 1 if quarterly results were published in the last 20 calendar days, otherwise 0
+unit: number
+expr: if_else(days_since_results_q <= 20, 1, 0)
+author: llm

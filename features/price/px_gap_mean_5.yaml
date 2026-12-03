@@ -1,0 +1,8 @@
+id: px_gap_mean_5
+version: 1
+category: price
+description: Mean overnight return (previous close to today's open) over the last 5 sessions
+unit: ratio
+expr: ts_mean(ret_overnight, 5)
+lookback: 5
+author: llm

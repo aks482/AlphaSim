@@ -1,0 +1,9 @@
+id: vol_delivery_spike_60
+version: 1
+category: volume
+description: Today's delivery percentage as a z-score against its own last 60 sessions
+unit: number
+expr: ts_zscore(delivery_pct, 60)
+lookback: 60
+author: llm
+notes: Empty for BE/BZ series stocks, which have no delivery data.

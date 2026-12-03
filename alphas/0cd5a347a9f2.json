@@ -1,0 +1,146 @@
+{
+ "id": "0cd5a347a9f2",
+ "favourite": false,
+ "name": "rank(-ts_delta(close, 3))",
+ "tags": [
+  "batch"
+ ],
+ "notes": "",
+ "created": "2026-11-13T08:57:54+00:00",
+ "expression": "rank(-ts_delta(close, 3))",
+ "settings": {
+  "dataset": "nse_master",
+  "region": "IND",
+  "instrument_type": "EQUITY",
+  "universe": "TOP200",
+  "delay": 1,
+  "neutralization": "market",
+  "decay": 0,
+  "truncation": 0.08,
+  "pasteurize": true,
+  "nan_handling": false,
+  "unit_handling": "verify",
+  "max_trade": 0.0,
+  "test_period_months": 12,
+  "start": "2020-01-01",
+  "end": null,
+  "booksize": 200000000.0,
+  "short_mode": "theoretical",
+  "hedge": "none",
+  "costs": {
+   "brokerage_bps": 0.0,
+   "stt_bps": 10.0,
+   "exchange_bps": 0.322,
+   "sebi_bps": 0.01,
+   "stamp_buy_bps": 1.5,
+   "gst_fraction": 0.18,
+   "slippage_bps": 5.0,
+   "hedge_bps": 4.0
+  }
+ },
+ "panel_version": "3c5570020753",
+ "simulated": "2026-11-13T08:57:54+00:00",
+ "metrics": {
+  "all": {
+   "gross": {
+    "days": 1608,
+    "sharpe": 1.3057586821944513,
+    "returns": 0.12548517990906904,
+    "turnover": 0.7020701812806,
+    "fitness": 0.5520378771379079,
+    "drawdown": 0.17148307310699087,
+    "margin_bps": 3.546348188602284,
+    "pnl": 80071495.75150123,
+    "long_count": 99.27860696517413,
+    "short_count": 99.28171641791045,
+    "win_rate": 0.5279850746268657,
+    "t_stat": 3.29841786489703
+   },
+   "net": {
+    "days": 1608,
+    "sharpe": -4.643610147129836,
+    "returns": -0.44567088651958947,
+    "turnover": 0.7020701812806,
+    "fitness": -3.6997520540786044,
+    "drawdown": 2.8527941049815286,
+    "margin_bps": -12.595145835283569,
+    "pnl": -284380470.44583344,
+    "long_count": 99.27860696517413,
+    "short_count": 99.28171641791045,
+    "win_rate": 0.3345771144278607,
+    "t_stat": -11.730013267971716
+   }
+  },
+  "in_sample": {
+   "gross": {
+    "days": 1361,
+    "sharpe": 1.383384809924376,
+    "returns": 0.13732721606081294,
+    "turnover": 0.7024470817896951,
+    "fitness": 0.6116662307197551,
+    "drawdown": 0.17148307310699087,
+    "margin_bps": 3.8789346856859983,
+    "pnl": 74167595.65824069,
+    "long_count": 99.27626745040412,
+    "short_count": 99.2784717119765,
+    "win_rate": 0.5326965466568699,
+    "t_stat": 3.2149320251895053
+   },
+   "net": {
+    "days": 1361,
+    "sharpe": -4.375384427490429,
+    "returns": -0.43413458762824325,
+    "turnover": 0.7024470817896951,
+    "fitness": -3.4397082199148943,
+    "drawdown": 2.356326446876424,
+    "margin_bps": -12.262534394212574,
+    "pnl": -234467132.44525376,
+    "long_count": 99.27626745040412,
+    "short_count": 99.2784717119765,
+    "win_rate": 0.33504775900073475,
+    "t_stat": -10.168221754020411
+   }
+  },
+  "test": {
+   "gross": {
+    "days": 247,
+    "sharpe": 0.7887657660271962,
+    "returns": 0.06023412240897378,
+    "turnover": 0.699993413698096,
+    "fitness": 0.23137816360446858,
+    "drawdown": 0.09413117027734483,
+    "margin_bps": 1.7073324591079344,
+    "pnl": 5903900.0932605285,
+    "long_count": 99.2914979757085,
+    "short_count": 99.29959514170041,
+    "win_rate": 0.5020242914979757,
+    "t_stat": 0.7809015041470714
+   },
+   "net": {
+    "days": 247,
+    "sharpe": -6.729844933327844,
+    "returns": -0.5092372945808122,
+    "turnover": 0.699993413698096,
+    "fitness": -5.740083125621236,
+    "drawdown": 0.4991333800057959,
+    "margin_bps": -14.434299490957631,
+    "pnl": -49913338.00057964,
+    "long_count": 99.2914979757085,
+    "short_count": 99.29959514170041,
+    "win_rate": 0.3319838056680162,
+    "t_stat": -6.662746099620986
+   }
+  }
+ },
+ "first_active": "2020-01-08",
+ "market_beta": 0.0772,
+ "capital": 100000000.00000006,
+ "checks": {
+  "passed": 5,
+  "failed": [
+   "Fitness",
+   "Turnover",
+   "IS ladder Sharpe"
+  ]
+ }
+}

@@ -1,0 +1,8 @@
+id: fund_book_to_price_a
+version: 1
+category: fundamental
+description: Book value (share capital plus reserves) over market capitalisation, from the latest annual results
+unit: ratio
+expr: (share_capital_a + reserves_a) / cap
+author: llm
+notes: About 200 companies have fundamentals.

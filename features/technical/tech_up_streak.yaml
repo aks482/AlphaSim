@@ -1,0 +1,9 @@
+id: tech_up_streak
+version: 1
+category: technical
+description: Consecutive traded sessions with a positive return, reset to 0 by a down or flat day
+unit: number
+python: tech_up_streak.py
+inputs: [returns]
+author: llm
+notes: Halted days are NaN and don't break the streak.

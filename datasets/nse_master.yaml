@@ -1,0 +1,129 @@
+# NSE Master v1: one row per NSE main-board stock per session, 2020-01-01 to 2026-07-01.
+# Column guide: data/NSE_Master_v1_Column_Guide.pdf. Adapter: alphasim/data/daily_panel.py.
+#
+# Columns NOT exposed as fields, and why:
+#   fwd_ret_*, target_rank_*       future returns (targets); using them is look-ahead
+#   *_z                            missing values are filled with 5.0, so they're unsafe; use zscore()/rank()
+#   adj_close_tr, adj_open_tr      adjusted with later dividends; `returns` already includes dividends
+#   tr_index                       redundant with `returns`
+#   in_nifty200_asof_20260702      today's index list applied to the past (survivorship)
+#   prev_close, last, ca_*         used internally or not useful as signals
+id: nse_master
+adapter: daily_panel
+region: IND
+currency: INR
+source:
+  path: data/NSE_master_v1_complete.zip      # relative to the project root; never modified
+  member: NSE_master_v1_complete.csv
+  date: date
+  instrument: instrument_id                  # ISIN-based, stable across renames
+  symbol: symbol
+
+defaults:
+  universe: TOP200
+  start: 2020-01-01
+  test_period_months: 12
+
+# Point-in-time liquidity rank at the previous month end (1 = most traded).
+universes:
+  rank_column: univ_liq_rank_prev_me
+  sizes: {TOP50: 50, TOP100: 100, TOP200: 200, TOP500: 500, TOP1000: 1000}
+
+# The index an index hedge trades (hedge: index), by field name.
+benchmark: nifty50
+
+# fno_only short mode: shorts allowed only where this is true on that day.
+short_eligible: {column: is_fo, unless: in_fo_ban}
+
+# Sector and industry labels from Yahoo (current labels, not point-in-time).
+groups:
+  file: data/raw/nse_master/sectors.parquet
+
+fields:
+  # Prices: adjusted for every split, bonus, rights issue and demerger, as on BRAIN.
+  open:   {column: adj_open,   category: price, unit: price, description: "Open, adjusted for all corporate actions"}
+  high:   {column: adj_high,   category: price, unit: price, description: "High, adjusted"}
+  low:    {column: adj_low,    category: price, unit: price, description: "Low, adjusted"}
+  close:  {column: adj_close,  category: price, unit: price, description: "Close, adjusted"}
+  volume: {column: adj_volume, category: volume, unit: shares, description: "Shares traded, on today's share basis"}
+  close_raw: {column: close, category: price, unit: price, description: "Close as actually traded that day, no adjustments"}
+  ret_overnight: {column: ret_overnight, category: price, unit: ratio, description: "Previous close to today's open, adjusted, incl. dividends"}
+  ret_intraday:  {column: ret_intraday,  category: price, unit: ratio, description: "Today's open to today's close"}
+  num_trades:    {column: num_trades,    category: volume, unit: number, description: "Number of trades that day"}
+  delivery_pct:  {column: delivery_pct,  category: volume, unit: percent, description: "Delivered shares as % of shares traded (empty for BE/BZ series)"}
+  adtv126:       {column: adtv_126,      category: volume, unit: currency, description: "Median daily traded value over the last 126 sessions, INR"}
+  liq_rank:      {column: univ_liq_rank_prev_me, category: volume, unit: number, description: "Liquidity rank at the previous month end (1 = most traded)"}
+  short_qty:     {column: short_qty_published, category: volume, unit: shares, description: "Shares sold short by institutions, from NSE's short-selling report"}
+  is_fo:         {column: is_fo,     category: other, unit: number, description: "1 if stock futures and options were available that day"}
+  fo_ban:        {column: in_fo_ban, category: other, unit: number, description: "1 if the stock was in the F&O ban list that day"}
+  gap_sessions:  {column: gap_sessions, category: other, unit: number, description: "Sessions since the stock last traded (0 = traded yesterday)"}
+  ret_suspect:   {column: ret_suspect,  category: other, unit: number, description: "1 if this day's return may be unreliable (uncorrectable corporate action)"}
+
+  # Market and economy: the same value for every stock on a date.
+  nifty50:   {column: nifty50_close,     category: macro, unit: number, description: "NIFTY 50 close"}
+  sensex:    {column: sensex_close,      category: macro, unit: number, description: "SENSEX close"}
+  india_vix: {column: india_vix_close,   category: macro, unit: number, description: "India VIX close"}
+  usdinr:    {column: usdinr_close_lag1, category: macro, unit: number, description: "USD/INR, previous day's close"}
+  brent:     {column: brent_close_lag1,  category: macro, unit: number, description: "Brent crude, USD/bbl, previous day's close"}
+  gold:      {column: gold_close_lag1,   category: macro, unit: number, description: "Gold, USD/oz, previous day's close"}
+  repo_rate: {column: repo_rate,         category: macro, unit: percent, description: "RBI repo rate in effect, %"}
+  cpi_yoy:   {column: cpi_yoy,           category: macro, unit: percent, description: "Latest released CPI inflation, % year on year"}
+
+  # Fundamentals (about 200 companies, from Screener.in). Present only from the NSE
+  # publication date, so they're point-in-time. Crore values are converted to INR.
+  sales_a:            {column: fa_sales, scale: 1.0e7, category: fundamental, unit: currency, description: "Annual revenue"}
+  net_profit_a:       {column: fa_net_profit, scale: 1.0e7, category: fundamental, unit: currency, description: "Annual net profit"}
+  dividend_amount_a:  {column: fa_dividend_amount, scale: 1.0e7, category: fundamental, unit: currency, description: "Total dividend for the year"}
+  borrowings_a:       {column: fa_borrowings, scale: 1.0e7, category: fundamental, unit: currency, description: "Borrowings at year end"}
+  reserves_a:         {column: fa_reserves, scale: 1.0e7, category: fundamental, unit: currency, description: "Reserves at year end"}
+  share_capital_a:    {column: fa_equity_share_capital, scale: 1.0e7, category: fundamental, unit: currency, description: "Equity share capital"}
+  face_value_a:       {column: fa_face_value, category: fundamental, unit: price, description: "Face value per share, INR"}
+  equity_shares_a:    {column: fa_no_of_equity_shares, category: fundamental, unit: shares, description: "Shares at year end, as reported"}
+  net_block_a:        {column: fa_net_block, scale: 1.0e7, category: fundamental, unit: currency, description: "Fixed assets after depreciation"}
+  cwip_a:             {column: fa_capital_work_in_progress, scale: 1.0e7, category: fundamental, unit: currency, description: "Capital work in progress"}
+  investments_a:      {column: fa_investments, scale: 1.0e7, category: fundamental, unit: currency, description: "Investments at year end"}
+  inventory_a:        {column: fa_inventory, scale: 1.0e7, category: fundamental, unit: currency, description: "Inventory at year end"}
+  receivables_a:      {column: fa_receivables, scale: 1.0e7, category: fundamental, unit: currency, description: "Receivables at year end"}
+  cash_a:             {column: fa_cash_bank, scale: 1.0e7, category: fundamental, unit: currency, description: "Cash and bank balances at year end"}
+  other_assets_a:     {column: fa_other_assets, scale: 1.0e7, category: fundamental, unit: currency, description: "Other assets at year end"}
+  other_liabilities_a: {column: fa_other_liabilities, scale: 1.0e7, category: fundamental, unit: currency, description: "Other liabilities at year end"}
+  cfo_a:              {column: fa_cash_from_operating_activity, scale: 1.0e7, category: fundamental, unit: currency, description: "Cash from operating activity"}
+  cfi_a:              {column: fa_cash_from_investing_activity, scale: 1.0e7, category: fundamental, unit: currency, description: "Cash from investing activity"}
+  cff_a:              {column: fa_cash_from_financing_activity, scale: 1.0e7, category: fundamental, unit: currency, description: "Cash from financing activity"}
+  net_cash_flow_a:    {column: fa_net_cash_flow, scale: 1.0e7, category: fundamental, unit: currency, description: "Net change in cash"}
+  sales_q:            {column: fq_sales, scale: 1.0e7, category: fundamental, unit: currency, description: "Quarterly revenue"}
+  expenses_q:         {column: fq_expenses, scale: 1.0e7, category: fundamental, unit: currency, description: "Quarterly operating expenses"}
+  operating_profit_q: {column: fq_operating_profit, scale: 1.0e7, category: fundamental, unit: currency, description: "Quarterly operating profit"}
+  other_income_q:     {column: fq_other_income, scale: 1.0e7, category: fundamental, unit: currency, description: "Quarterly other income"}
+  depreciation_q:     {column: fq_depreciation, scale: 1.0e7, category: fundamental, unit: currency, description: "Quarterly depreciation"}
+  interest_q:         {column: fq_interest, scale: 1.0e7, category: fundamental, unit: currency, description: "Quarterly interest cost"}
+  pbt_q:              {column: fq_profit_before_tax, scale: 1.0e7, category: fundamental, unit: currency, description: "Quarterly profit before tax"}
+  tax_q:              {column: fq_tax, scale: 1.0e7, category: fundamental, unit: currency, description: "Quarterly tax"}
+  net_profit_q:       {column: fq_net_profit, scale: 1.0e7, category: fundamental, unit: currency, description: "Quarterly net profit"}
+
+# Vector fields: the last 4 published quarters, newest first, accumulated from publication dates in
+# the file. History starts in 2020, so early dates have fewer than 4; use vec_count(x) == 4 for full years.
+vector_fields:
+  net_profit_q_hist:       {column: fq_net_profit, period: fq_period, length: 4, scale: 1.0e7, category: fundamental, unit: currency, description: "Net profit of the last 4 published quarters, newest first. vec_sum gives trailing twelve months"}
+  sales_q_hist:            {column: fq_sales, period: fq_period, length: 4, scale: 1.0e7, category: fundamental, unit: currency, description: "Revenue of the last 4 published quarters, newest first"}
+  operating_profit_q_hist: {column: fq_operating_profit, period: fq_period, length: 4, scale: 1.0e7, category: fundamental, unit: currency, description: "Operating profit of the last 4 published quarters, newest first"}
+
+notes:
+  - id: survivorship
+    severity: low
+    text: "Includes every main-board stock that traded from 2020, delisted ones too, so there's no survivorship bias in the stock list."
+  - id: history
+    severity: medium
+    text: "History starts in January 2020: about 6.5 years. Long-horizon checks have less data to work with."
+  - id: fundamentals
+    severity: medium
+    text: "Fundamentals cover about 200 companies (Screener.in), from the date NSE published each result. Where NSE's date wasn't found, the statutory deadline is used. Annual figures start in 2020, but quarterly figures (_q fields and *_q_hist vectors) only start in 2024, so four full quarters exist from 2025."
+  - id: sectors
+    severity: medium
+    text: "Sector and industry are today's Yahoo labels applied to all history, and stocks Yahoo no longer lists are 'Unknown'. Subindustry is the same as industry."
+  - id: adjusted-levels
+    severity: low
+    text: "open/high/low/close are adjusted using later corporate actions, as on BRAIN. Comparing price levels across stocks (e.g. rank(close)) can pick up future split information; use close_raw for that."
+  - id: fno
+    severity: low
+    text: "F&O-only short mode uses real daily F&O membership and the ban list. During a ban, shorts in that name are closed, which is stricter than reality."

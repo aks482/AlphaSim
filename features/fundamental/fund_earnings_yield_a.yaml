@@ -1,0 +1,8 @@
+id: fund_earnings_yield_a
+version: 1
+category: fundamental
+description: Latest annual net profit over market capitalisation
+unit: ratio
+expr: net_profit_a / cap
+author: llm
+notes: About 200 companies have fundamentals.
